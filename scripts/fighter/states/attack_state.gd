@@ -19,6 +19,7 @@ func enter(payload: Dictionary) -> void:
 	fighter.current_move = move
 	fighter.attack_frame = 0
 	fighter.has_hit = false
+	fighter.hit_blocked = false
 	fighter.guard_low = false
 
 	match move.stance:
@@ -46,6 +47,13 @@ func tick(input: InputBuffer) -> void:
 		if fighter.try_cancel_from_attack(input):
 			return
 	if fighter.attack_frame >= move.total_ticks():
+		if not fighter.is_grounded():
+			# An air normal that finishes before landing holds its last recovery
+			# frame until the feet touch the floor (on_landed then returns to
+			# IDLE). Going to IDLE mid-air would allow ground actions in the air,
+			# including a second jump.
+			fighter.attack_frame = move.total_ticks()
+			return
 		fighter.request_state(FighterStateId.Id.IDLE)
 
 func on_landed() -> void:
@@ -66,6 +74,7 @@ func exit() -> void:
 	fighter.current_move = null
 	fighter.attack_frame = 0
 	fighter.has_hit = false
+	fighter.hit_blocked = false
 	fighter.posture = Fighter.Posture.STAND
 
 func allows_facing_turn() -> bool:

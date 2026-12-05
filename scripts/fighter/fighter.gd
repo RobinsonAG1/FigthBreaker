@@ -61,6 +61,9 @@ var active: bool = false
 var current_move: MoveData = null
 var attack_frame: int = 0
 var has_hit: bool = false
+## True when the current move's contact was blocked. Selects the on-block
+## cancel rule instead of the on-hit one.
+var hit_blocked: bool = false
 
 # --- Input / bookkeeping ----------------------------------------------------
 var last_input: InputBuffer = null
@@ -126,6 +129,7 @@ func initialize_fighter(index: int, spawn_units: Vector2i, left_limit: int, righ
 	current_move = null
 	attack_frame = 0
 	has_hit = false
+	hit_blocked = false
 	tick_index = 0
 	state_tick = 0
 	preview_tick = 0
@@ -159,6 +163,7 @@ func reset_for_round(spawn_units: Vector2i) -> void:
 	current_move = null
 	attack_frame = 0
 	has_hit = false
+	hit_blocked = false
 	tick_index = 0
 	state_tick = 0
 	preview_tick = 0
@@ -362,13 +367,19 @@ func try_attack(input: InputBuffer, stance: MoveData.Stance) -> bool:
 		return true
 	return false
 
-## Cancel window: on hit-confirmed attacks, allow a higher-tier attack/special.
+## Cancel window: after contact, allow a higher-tier attack/special. Uses the
+## on-hit rule when the move connected and the on-block rule when it was
+## blocked. The press is consumed only if the transition was accepted.
 func try_cancel_from_attack(input: InputBuffer) -> bool:
 	if input == null or current_move == null or not has_hit:
 		return false
-	# Special cancel has highest priority.
-	if current_move.cancel_on_hit_min_tier <= 4:
-		if try_special(input):
+	var min_tier: int = (
+		current_move.cancel_on_block_min_tier if hit_blocked
+		else current_move.cancel_on_hit_min_tier
+	)
+	# Special cancel has highest priority (special tier = 4).
+	if min_tier <= 4:
+		if try_special(input, true):
 			return true
 	# Check normal buttons from heavy to light so higher tier wins.
 	var stance: MoveData.Stance = current_move.stance
@@ -378,13 +389,15 @@ func try_cancel_from_attack(input: InputBuffer) -> bool:
 		var candidate: MoveData = MoveDatabase.get_move(button, stance)
 		if candidate == null:
 			continue
-		if candidate.cancel_tier < current_move.cancel_on_hit_min_tier:
+		if candidate.cancel_tier < min_tier:
 			continue
-		if input.has_press(button, buffer_window):
-			# Consume only the qualifying press.
-			input.consume_press(button, buffer_window)
-			request_state(FighterStateId.Id.ATTACK, {"move": candidate})
-			return true
+		if not input.has_press(button, buffer_window):
+			continue
+		if not request_state(FighterStateId.Id.ATTACK, {"move": candidate, "restart": true}):
+			return false
+		# Consume only the qualifying press.
+		input.consume_press(button, buffer_window)
+		return true
 	return false
 
 func try_air_attack(input: InputBuffer) -> bool:
@@ -404,19 +417,25 @@ func try_air_attack(input: InputBuffer) -> bool:
 	})
 	return true
 
-func try_special(input: InputBuffer) -> bool:
+## `restart` is true when cancelling out of an ATTACK into the special.
+## Meter and the button press are only spent if the transition was accepted.
+func try_special(input: InputBuffer, restart: bool = false) -> bool:
 	if input == null or meter < GameConstants.SPECIAL_METER_COST:
 		return false
 	if not input.has_quarter_circle_forward(InputFrame.Btn.HEAVY, facing, InputBuffer.DEFAULT_MOTION_WINDOW):
 		return false
-	if not input.consume_press(InputFrame.Btn.HEAVY, InputBuffer.DEFAULT_MOTION_WINDOW):
+	if not input.has_press(InputFrame.Btn.HEAVY, InputBuffer.DEFAULT_MOTION_WINDOW):
 		return false
-	meter = maxi(0, meter - GameConstants.SPECIAL_METER_COST)
-	meter_changed.emit(player_index, meter, GameConstants.MAX_METER)
-	request_state(FighterStateId.Id.ATTACK, {
+	var accepted: bool = request_state(FighterStateId.Id.ATTACK, {
 		"move": MoveDatabase.get_move(InputFrame.Btn.HEAVY, MoveData.Stance.STANDING, true),
 		"special": true,
+		"restart": restart,
 	})
+	if not accepted:
+		return false
+	input.consume_press(InputFrame.Btn.HEAVY, InputBuffer.DEFAULT_MOTION_WINDOW)
+	meter = maxi(0, meter - GameConstants.SPECIAL_METER_COST)
+	meter_changed.emit(player_index, meter, GameConstants.MAX_METER)
 	return true
 
 func _begin_attack(button: int, stance: MoveData.Stance) -> void:
@@ -593,6 +612,7 @@ func snapshot() -> Dictionary:
 		"move": String(current_move.id) if current_move != null else "",
 		"attack_frame": attack_frame,
 		"has_hit": has_hit,
+		"hit_blocked": hit_blocked,
 		"buffer": buffer_snapshot,
 	}
 

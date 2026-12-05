@@ -82,7 +82,8 @@ func _build_allowed_table() -> void:
 		FighterStateId.Id.HITSTUN, FighterStateId.Id.KNOCKDOWN,
 	]
 	_allowed[FighterStateId.Id.ATTACK] = [
-		FighterStateId.Id.IDLE, FighterStateId.Id.HITSTUN,
+		# ATTACK -> ATTACK is only reachable through a `restart` request (cancels).
+		FighterStateId.Id.IDLE, FighterStateId.Id.ATTACK, FighterStateId.Id.HITSTUN,
 		FighterStateId.Id.BLOCKSTUN, FighterStateId.Id.KNOCKDOWN,
 	]
 	_allowed[FighterStateId.Id.BLOCK] = [
@@ -108,8 +109,11 @@ func tick_state(input: InputBuffer) -> void:
 		return
 	current.tick(input)
 
+## A request for the current state is a no-op, unless the payload carries
+## `restart: true` and the table allows the self-transition (ATTACK -> ATTACK
+## for cancels). A restart exits and re-enters the state.
 func request(state_id: int, payload: Dictionary = {}) -> bool:
-	if state_id == current_id:
+	if state_id == current_id and not bool(payload.get("restart", false)):
 		return false
 	if not _states.has(state_id):
 		push_error("FighterStateMachine: requested unknown state %d" % state_id)

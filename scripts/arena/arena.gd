@@ -446,6 +446,7 @@ func _apply_hit(hit: Dictionary) -> int:
 	var contact_px: Vector2 = GameConstants.to_pixels(contact.position + contact.size / 2)
 
 	attacker.has_hit = true
+	attacker.hit_blocked = blocked
 	if blocked:
 		defender.take_block(move, direction)
 		attacker.add_meter(move.meter_gain_block)
