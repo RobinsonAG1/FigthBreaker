@@ -6,10 +6,21 @@ Vertical slice de un juego de pelea 2D determinista hecho con **Godot 4.3+** y *
 
 ---
 
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [docs/GUIA_DE_JUEGO.md](docs/GUIA_DE_JUEGO.md) | Menú, personajes, controles, golpes, defensa y rondas |
+| [docs/COMPILAR.md](docs/COMPILAR.md) | Cómo generar `FightBreaker.exe` para Windows |
+| [docs/PERSONAJES_Y_SPRITES.md](docs/PERSONAJES_Y_SPRITES.md) | Hojas de sprites, `frame_map` e importación de láminas |
+| [gfx/README.md](gfx/README.md) | Estructura de los recursos gráficos |
+
+---
+
 ## Ejecutar
 
-1. Abrir la carpeta del proyecto con Godot 4.3 o superior.
-2. Ejecutar el proyecto (`F6`/`F5`). La escena principal es `res://fight_scene.tscn`.
+- **Jugar:** abre `FightBreaker.exe` (se genera según [docs/COMPILAR.md](docs/COMPILAR.md)).
+- **Desde el editor:** abre la carpeta con Godot 4.7.2 y pulsa `F5`. La escena principal es el menú (`res://scenes/ui/main_menu.tscn`); *Versus Local* carga `res://fight_scene.tscn`.
 
 No hace falta configurar el InputMap a mano: `InputConfig.register_all()` registra todas las acciones en tiempo de ejecución (teclado y gamepads con dispositivo explícito).
 
@@ -56,7 +67,14 @@ project.godot                  Configuración 60 Hz, escena principal, GL Compat
 scenes/
   Arena.tscn                   Stage + Fighters + Effects + Camera + HUD + Debug
   Fighter.tscn                 Visual/Rig + Visual/Sheet + hurtboxes/hitbox + StateMachine
+docs/                          Guía de juego, exportación y pipeline de sprites
 scripts/
+  ui/
+    main_menu.gd               Menú principal: fondo, navegación y tabla de controles
+    title_logo.gd              Logo "FIGHTBREAKER" dibujado por código
+    menu_fighter.gd            Luchador animado del menú (idle de su hoja de sprites)
+    arcade_button.gd           Botón con marco doble y selección neón
+    results_screen.gd          Pantalla de resultados
   core/
     constants.gd               Unidades, física, tiempos de ronda, capas
     input_frame.gd             Bits de botones + dirección + metadatos
@@ -96,9 +114,10 @@ scripts/
   debug/
     debug_world.gd             Cajas de colisión + etiquetas de animación/frame
     debug_overlay.gd           Texto de estado/posición/velocidad/facing/frame/animation
-tests/                         Suite GUT (9 scripts, 98 tests)
+tests/                         Suite GUT (10 scripts, 107 tests)
 addons/gut/                    GUT 9.6.1 vendorizado
-tools/                         Sondas de calibración y captura (no forman parte del juego)
+tools/                         Importadores de láminas, sondas y capturas (no forman parte del juego)
+export_presets.cfg             Preset de exportación "Windows Desktop"
 ```
 
 ### Separación lógica / vista
@@ -164,10 +183,10 @@ Godot_v4.7.2-stable_win64_console.exe --headless --path . `
 Resultado actual:
 
 ```
-Scripts           9
-Tests            98
-Passing          98
-Asserts        2967
+Scripts          10
+Tests           107
+Passing         107
+Asserts        3023
 ---- All tests passed! ----
 ```
 

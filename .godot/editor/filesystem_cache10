@@ -1,7 +1,8 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796434859
+::res://::1796439811
+export_presets.cfg::TextFile::-1::1796439811::0::1::::<><><>0<>0<><>::
 fight_scene.tscn::PackedScene::-1::1796237101::0::1::::<><><>0<>0<><>::res://scripts/arena/arena.gd<>res://stages/training_stage/stage.gd<>res://stages/training_stage/camera_controller.gd<>res://ui/hud.gd<>res://scripts/debug/debug_world.gd<>res://scripts/debug/debug_overlay.gd
-README.md::TextFile::-1::1796437421::0::1::::<><><>0<>0<><>::
+README.md::TextFile::-1::1796438634::0::1::::<><><>0<>0<><>::
 ::res://addons/::1796173811
 ::res://addons/gut/::1796237286
 autofree.gd::GDScript::4019677876572174179::1783611712::0::1::::<>RefCounted<><>0<>0<><>::
@@ -154,6 +155,12 @@ red.png::CompressedTexture2D::2443263267725858415::1783611712::1796237286::1::::
 Script.svg::CompressedTexture2D::4817060143842260657::1783611712::1796237286::1::::<><><>0<>0<>3bf5139f8dfabcb7b156346c8559c7dc<>res://.godot/imported/Script.svg-34c66aae9c985e3e0470426acbbcda04.ctex::
 VSplitContainer.svg::CompressedTexture2D::2887385407422649463::1783611712::1796237286::1::::<><><>0<>0<>e0beaacb3020560e40771dab52414040<>res://.godot/imported/VSplitContainer.svg-6cec29fefa7e65d6ff7c2fdb9a1bb9ab.ctex::
 yellow.png::CompressedTexture2D::1043265824178416429::1783611712::1796237286::1::::<><><>0<>0<>e1c5049147dc1aeb62405fc086032860<>res://.godot/imported/yellow.png-b3cf3d463958a169d909273d3d742052.ctex::
+::res://build/::1796439795
+::res://build/windows/::1796439816
+::res://docs/::1796438611
+COMPILAR.md::TextFile::-1::1796438611::0::1::::<><><>0<>0<><>::
+GUIA_DE_JUEGO.md::TextFile::-1::1796438611::0::1::::<><><>0<>0<><>::
+PERSONAJES_Y_SPRITES.md::TextFile::-1::1796438611::0::1::::<><><>0<>0<><>::
 ::res://fighters/::1796237079
 fighter.tscn::PackedScene::-1::1796177240::0::1::::<><><>0<>0<><>::res://scripts/fighter/fighter.gd<>res://scripts/fighter/rig/fighter_rig.gd<>res://scripts/fighter/state_machine.gd<>res://scripts/fighter/states/idle_state.gd<>res://scripts/fighter/states/walk_state.gd<>res://scripts/fighter/states/walk_forward_state.gd<>res://scripts/fighter/states/walk_backward_state.gd<>res://scripts/fighter/states/crouch_state.gd<>res://scripts/fighter/states/jump_state.gd<>res://scripts/fighter/states/attack_state.gd<>res://scripts/fighter/states/block_state.gd<>res://scripts/fighter/states/hitstun_state.gd<>res://scripts/fighter/states/blockstun_state.gd<>res://scripts/fighter/states/knockdown_state.gd
 ::res://fx/::1796237079
@@ -276,7 +283,7 @@ kaze_sheet_source.png::CompressedTexture2D::794758311718273483::1796436165::1796
 Ryuro y Kaze_ Hoja de Animaciones Pixel Art-1.png::CompressedTexture2D::1049304564400056071::1796259044::1796267778::1::::<><><>0<>0<>e78e068018fe6606ac91e2941e09c0ce<>res://.godot/imported/Ryuro y Kaze_ Hoja de Animaciones Pixel Art-1.png-0bc2a60c2529077edee36f5bdca8edce.ctex::
 ::res://scenes/::1796237137
 ::res://scenes/ui/::1796237159
-main_menu.tscn::PackedScene::-1::1796438100::0::1::::<><><>0<>0<><>::res://scripts/ui/main_menu.gd<>res://scripts/ui/title_logo.gd<>res://scripts/ui/menu_fighter.gd<>res://scripts/ui/arcade_button.gd
+main_menu.tscn::PackedScene::-1::1796438166::0::1::::<><><>0<>0<><>::res://scripts/ui/main_menu.gd<>res://scripts/ui/title_logo.gd<>res://scripts/ui/menu_fighter.gd<>res://scripts/ui/arcade_button.gd
 results_screen.tscn::PackedScene::-1::1796239114::0::1::::<><><>0<>0<><>::res://scripts/ui/results_screen.gd
 ::res://scripts/::1796180726
 ::res://scripts/arena/::1796433705
@@ -321,9 +328,9 @@ walk_state.gd::GDScript::5624898639001438020::1796177259::0::1::::WalkState<>Fig
 ::res://scripts/fighter/visual/::1796436274
 character_presets.gd::GDScript::4218034497949812366::1796437379::0::1::::CharacterPresets<>RefCounted<><>0<>0<><>::
 fighter_visual_config.gd::GDScript::5923665369775529312::1796436274::0::1::::FighterVisualConfig<>Resource<><>0<>0<><>::
-::res://scripts/ui/::1796438100
+::res://scripts/ui/::1796438123
 arcade_button.gd::GDScript::1792335306682355304::1796438100::0::1::::ArcadeButton<>Button<><>0<>0<><>::
-main_menu.gd::GDScript::5577297117838314800::1796438115::0::1::::<>Control<><>0<>0<><>::
+main_menu.gd::GDScript::5577297117838314800::1796438183::0::1::::<>Control<><>0<>0<><>::
 menu_fighter.gd::GDScript::5454156086590111690::1796438080::0::1::::MenuFighter<>Control<><>0<>0<><>::
 results_screen.gd::GDScript::6318804742998002041::1796239097::0::1::::<>Control<><>0<>0<><>::
 title_logo.gd::GDScript::2503116729558290872::1796438080::0::1::::TitleLogo<>Control<><>0<>1<><>::

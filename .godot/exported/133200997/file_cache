@@ -1,0 +1,6 @@
+res://gfx/characters/kaze/visual_config.tres::f6f2edc63e4b569b7e0744d6a59017a6::1796436261::res://.godot/exported/133200997/export-7a595f6152b019e90971d46d49f1e880-visual_config.res
+res://fight_scene.tscn::38279c942881d84d06016ad3f2496b7f::1796237101::res://.godot/exported/133200997/export-b584d00d05e76a598d52f4a4fc312d17-fight_scene.scn
+res://scenes/ui/results_screen.tscn::f58c736cddc774d76b4f7fec2b3f0b01::1796239114::res://.godot/exported/133200997/export-3b68f2415a5ca081e02f35bfe9f49783-results_screen.scn
+res://scenes/ui/main_menu.tscn::777cc0585525e4cc2dcadf321098cd12::1796438166::res://.godot/exported/133200997/export-79dd3ab530fc0aed4f9ba21f09ab2efd-main_menu.scn
+res://fighters/fighter.tscn::1aaae6188298ce1f00d6f8edb081c3cc::1796177240::res://.godot/exported/133200997/export-8d3aa738f00de3ccf53a32fa6e63d5f3-fighter.scn
+res://gfx/characters/dyon/visual_config.tres::ff3105fbb6e1351092b40fb4e0a0ecfc::1796437381::res://.godot/exported/133200997/export-7da4b18b16ff4621bc898f60f90a0a53-visual_config.res
