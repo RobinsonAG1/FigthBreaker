@@ -1,0 +1,229 @@
+{
+	"animations": [
+		{
+			"first_frame": 0,
+			"frame_count": 10,
+			"id": "idle",
+			"loop": true,
+			"row": 0
+		},
+		{
+			"first_frame": 55,
+			"frame_count": 8,
+			"id": "walk_forward",
+			"loop": true,
+			"row": 1
+		},
+		{
+			"first_frame": 110,
+			"frame_count": 8,
+			"id": "walk_back",
+			"loop": true,
+			"row": 2
+		},
+		{
+			"first_frame": 165,
+			"frame_count": 3,
+			"id": "crouch",
+			"loop": false,
+			"row": 3
+		},
+		{
+			"first_frame": 220,
+			"frame_count": 6,
+			"id": "crouch_loop",
+			"loop": true,
+			"row": 4
+		},
+		{
+			"first_frame": 275,
+			"frame_count": 41,
+			"id": "jump_up",
+			"loop": false,
+			"row": 5
+		},
+		{
+			"first_frame": 330,
+			"frame_count": 41,
+			"id": "jump_forward",
+			"loop": false,
+			"row": 6
+		},
+		{
+			"first_frame": 385,
+			"frame_count": 41,
+			"id": "jump_back",
+			"loop": false,
+			"row": 7
+		},
+		{
+			"first_frame": 440,
+			"frame_count": 4,
+			"id": "jump_land",
+			"loop": false,
+			"row": 8
+		},
+		{
+			"first_frame": 495,
+			"frame_count": 4,
+			"id": "block_high",
+			"loop": true,
+			"row": 9
+		},
+		{
+			"first_frame": 550,
+			"frame_count": 4,
+			"id": "block_low",
+			"loop": true,
+			"row": 10
+		},
+		{
+			"first_frame": 605,
+			"frame_count": 6,
+			"id": "hitstun_high",
+			"loop": true,
+			"row": 11
+		},
+		{
+			"first_frame": 660,
+			"frame_count": 6,
+			"id": "hitstun_low",
+			"loop": true,
+			"row": 12
+		},
+		{
+			"first_frame": 715,
+			"frame_count": 55,
+			"id": "knockdown",
+			"loop": false,
+			"row": 13
+		},
+		{
+			"first_frame": 770,
+			"frame_count": 12,
+			"id": "win_pose",
+			"loop": true,
+			"row": 14
+		},
+		{
+			"first_frame": 825,
+			"frame_count": 12,
+			"id": "lose_pose",
+			"loop": true,
+			"row": 15
+		},
+		{
+			"first_frame": 880,
+			"frame_count": 12,
+			"id": "intro",
+			"loop": true,
+			"row": 16
+		},
+		{
+			"first_frame": 935,
+			"frame_count": 13,
+			"id": "light_punch",
+			"loop": false,
+			"row": 17
+		},
+		{
+			"first_frame": 990,
+			"frame_count": 22,
+			"id": "medium_punch",
+			"loop": false,
+			"row": 18
+		},
+		{
+			"first_frame": 1045,
+			"frame_count": 32,
+			"id": "heavy_punch",
+			"loop": false,
+			"row": 19
+		},
+		{
+			"first_frame": 1100,
+			"frame_count": 13,
+			"id": "light_kick",
+			"loop": false,
+			"row": 20
+		},
+		{
+			"first_frame": 1155,
+			"frame_count": 22,
+			"id": "medium_kick",
+			"loop": false,
+			"row": 21
+		},
+		{
+			"first_frame": 1210,
+			"frame_count": 32,
+			"id": "heavy_kick",
+			"loop": false,
+			"row": 22
+		},
+		{
+			"first_frame": 1265,
+			"frame_count": 14,
+			"id": "crouch_light_punch",
+			"loop": false,
+			"row": 23
+		},
+		{
+			"first_frame": 1320,
+			"frame_count": 22,
+			"id": "crouch_medium_kick",
+			"loop": false,
+			"row": 24
+		},
+		{
+			"first_frame": 1375,
+			"frame_count": 34,
+			"id": "crouch_heavy_kick",
+			"loop": false,
+			"row": 25
+		},
+		{
+			"first_frame": 1430,
+			"frame_count": 15,
+			"id": "air_light_punch",
+			"loop": false,
+			"row": 26
+		},
+		{
+			"first_frame": 1485,
+			"frame_count": 21,
+			"id": "air_medium_kick",
+			"loop": false,
+			"row": 27
+		},
+		{
+			"first_frame": 1540,
+			"frame_count": 29,
+			"id": "air_heavy_kick",
+			"loop": false,
+			"row": 28
+		},
+		{
+			"first_frame": 1595,
+			"frame_count": 32,
+			"id": "special_punch",
+			"loop": false,
+			"row": 29
+		}
+	],
+	"cell_height": 160,
+	"cell_width": 160,
+	"character": "ryu",
+	"columns": 55,
+	"display_name": "RYU",
+	"frame_count": 1650,
+	"palette": [
+		"#ede6d6",
+		"#e3a878",
+		"#c72930",
+		"#f5f2e8",
+		"#3b3b57",
+		"#262630"
+	],
+	"rows": 30
+}

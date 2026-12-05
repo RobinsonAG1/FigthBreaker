@@ -1,0 +1,101 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/fighter/fighter.gd" id="1_fighter"]
+[ext_resource type="Script" path="res://scripts/fighter/rig/fighter_rig.gd" id="2_rig"]
+[ext_resource type="Script" path="res://scripts/fighter/state_machine.gd" id="3_state_machine"]
+[ext_resource type="Script" path="res://scripts/fighter/states/idle_state.gd" id="4_idle"]
+[ext_resource type="Script" path="res://scripts/fighter/states/walk_state.gd" id="5_walk"]
+[ext_resource type="Script" path="res://scripts/fighter/states/walk_forward_state.gd" id="6_walk_forward"]
+[ext_resource type="Script" path="res://scripts/fighter/states/walk_backward_state.gd" id="7_walk_backward"]
+[ext_resource type="Script" path="res://scripts/fighter/states/crouch_state.gd" id="8_crouch"]
+[ext_resource type="Script" path="res://scripts/fighter/states/jump_state.gd" id="9_jump"]
+[ext_resource type="Script" path="res://scripts/fighter/states/attack_state.gd" id="10_attack"]
+[ext_resource type="Script" path="res://scripts/fighter/states/block_state.gd" id="11_block"]
+[ext_resource type="Script" path="res://scripts/fighter/states/hitstun_state.gd" id="12_hitstun"]
+[ext_resource type="Script" path="res://scripts/fighter/states/blockstun_state.gd" id="13_blockstun"]
+[ext_resource type="Script" path="res://scripts/fighter/states/knockdown_state.gd" id="14_knockdown"]
+
+[node name="Fighter" type="Node2D"]
+script = ExtResource("1_fighter")
+player_index = 0
+player_color = Color(0.2, 0.65, 1, 1)
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Rig" type="Node2D" parent="Visual"]
+script = ExtResource("2_rig")
+
+[node name="Sheet" type="Sprite2D" parent="Visual"]
+visible = false
+texture_filter = 1
+
+[node name="HurtboxRoot" type="Node2D" parent="."]
+
+[node name="HeadHurtbox" type="Area2D" parent="HurtboxRoot"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="HurtboxRoot/HeadHurtbox"]
+
+[node name="TorsoHurtbox" type="Area2D" parent="HurtboxRoot"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="HurtboxRoot/TorsoHurtbox"]
+
+[node name="LegsHurtbox" type="Area2D" parent="HurtboxRoot"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="HurtboxRoot/LegsHurtbox"]
+
+[node name="HitboxRoot" type="Node2D" parent="."]
+
+[node name="Hitbox" type="Area2D" parent="HitboxRoot"]
+collision_layer = 8
+collision_mask = 4
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="HitboxRoot/Hitbox"]
+
+[node name="Pushbox" type="Node2D" parent="."]
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3_state_machine")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_idle")
+
+[node name="WalkForward" type="Node" parent="StateMachine"]
+script = ExtResource("6_walk_forward")
+
+[node name="WalkBackward" type="Node" parent="StateMachine"]
+script = ExtResource("7_walk_backward")
+
+[node name="Crouch" type="Node" parent="StateMachine"]
+script = ExtResource("8_crouch")
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("9_jump")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("10_attack")
+
+[node name="Block" type="Node" parent="StateMachine"]
+script = ExtResource("11_block")
+
+[node name="Hitstun" type="Node" parent="StateMachine"]
+script = ExtResource("12_hitstun")
+
+[node name="Blockstun" type="Node" parent="StateMachine"]
+script = ExtResource("13_blockstun")
+
+[node name="Knockdown" type="Node" parent="StateMachine"]
+script = ExtResource("14_knockdown")

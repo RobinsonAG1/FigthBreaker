@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="FighterVisualConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/fighter/visual/fighter_visual_config.gd" id="1_stk2c"]
+[ext_resource type="Texture2D" path="res://gfx/characters/ryu/spritesheet.png" id="2_14qcp"]
+
+[resource]
+script = ExtResource("1_stk2c")
+mode = 1
+sprite_sheet = ExtResource("2_14qcp")
+hframes = 55
+vframes = 30
+animation_frames = {
+"air_heavy_kick": 1540,
+"air_light_punch": 1430,
+"air_medium_kick": 1485,
+"block_high": 495,
+"block_low": 550,
+"crouch": 165,
+"crouch_heavy_kick": 1375,
+"crouch_light_punch": 1265,
+"crouch_loop": 220,
+"crouch_medium_kick": 1320,
+"heavy_kick": 1210,
+"heavy_punch": 1045,
+"hitstun_high": 605,
+"hitstun_low": 660,
+"idle": 0,
+"intro": 880,
+"jump_back": 385,
+"jump_forward": 330,
+"jump_land": 440,
+"jump_up": 275,
+"knockdown": 715,
+"light_kick": 1100,
+"light_punch": 935,
+"lose_pose": 825,
+"medium_kick": 1155,
+"medium_punch": 990,
+"special_punch": 1595,
+"walk_back": 110,
+"walk_forward": 55,
+"win_pose": 770
+}
+frame_lengths = {
+"air_heavy_kick": 29,
+"air_light_punch": 15,
+"air_medium_kick": 21,
+"block_high": 4,
+"block_low": 4,
+"crouch": 3,
+"crouch_heavy_kick": 34,
+"crouch_light_punch": 14,
+"crouch_loop": 6,
+"crouch_medium_kick": 22,
+"heavy_kick": 32,
+"heavy_punch": 32,
+"hitstun_high": 6,
+"hitstun_low": 6,
+"idle": 10,
+"intro": 12,
+"jump_back": 41,
+"jump_forward": 41,
+"jump_land": 4,
+"jump_up": 41,
+"knockdown": 55,
+"light_kick": 13,
+"light_punch": 13,
+"lose_pose": 12,
+"medium_kick": 22,
+"medium_punch": 22,
+"special_punch": 32,
+"walk_back": 8,
+"walk_forward": 8,
+"win_pose": 12
+}
+sheet_offset = Vector2(0, -64)
