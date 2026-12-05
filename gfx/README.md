@@ -16,7 +16,9 @@ gfx/
 │   │   ├── manifest.json       Mapa de animaciones -> fila/frame/loop + paleta
 │   │   ├── visual_config.tres  FighterVisualConfig ya configurado (SPRITE_SHEET)
 │   │   └── *.import            Importación de Godot
-│   └── kaze/                   Misma estructura
+│   ├── dyon/                   P1: spritesheet.png, visual_config.tres y portrait.png generados por tools/import_dyon_sheet.py
+│   └── kaze/                   spritesheet.png + visual_config.tres generados por tools/import_kaze_sheet.py
+│                               (manifest.json de Kaze es del pipeline anterior y ya no se usa)
 └── README.md
 ```
 

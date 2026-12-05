@@ -65,26 +65,27 @@ static func _ensure_cache() -> void:
 	if not _cache.is_empty():
 		return
 
-	# RYU - palette from the reference sheet: cream, tan, crimson, white,
-	# indigo shadow and near-black.
+	# DYON - street brawler from the hand-made sheet: white hooded jacket,
+	# black tank top and track pants, red waist sash, blue lightning aura and
+	# fire strikes. Ryuro's procedural rig stays as the fallback visual.
 	_cache.append(Preset.new(
-		&"ryu",
-		"RYU",
-		"Fighter / Luchador",
-		["Ryuuro", "Kaien"],
-		Color(0.85, 0.14, 0.17),
-		Color(0.55, 0.06, 0.09),
+		&"dyon",
+		"DYON",
+		"Street Brawler / Luchador callejero",
+		[],
+		Color(0.86, 0.18, 0.20),
+		Color(0.55, 0.08, 0.10),
 		[
-			Color(0.93, 0.90, 0.84),
-			Color(0.89, 0.66, 0.47),
-			Color(0.78, 0.16, 0.19),
-			Color(0.96, 0.95, 0.91),
-			Color(0.23, 0.23, 0.34),
-			Color(0.15, 0.15, 0.19),
+			Color(0.95, 0.95, 0.95),
+			Color(0.10, 0.10, 0.12),
+			Color(0.80, 0.15, 0.17),
+			Color(0.87, 0.64, 0.50),
+			Color(0.25, 0.55, 1.00),
+			Color(1.00, 0.62, 0.15),
 		],
-		"res://gfx/characters/ryu/portrait.png",
-		"res://gfx/characters/ryu/spritesheet.png",
-		"res://gfx/characters/ryu/visual_config.tres",
+		"res://gfx/characters/dyon/portrait.png",
+		"res://gfx/characters/dyon/spritesheet.png",
+		"res://gfx/characters/dyon/visual_config.tres",
 		_animation_ids()
 	))
 

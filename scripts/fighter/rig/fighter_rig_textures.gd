@@ -5,9 +5,11 @@ extends RefCounted
 ## Image and turned into an ImageTexture, so the project needs no external
 ## assets. The designs follow the reference boards included with the project:
 ##
-##   P1 - RYU (Fighter / martial artist)
-##        white gi, black belt, red headband with trailing ribbons, red gloves,
-##        spiky black hair and red tabi boots.
+##   P1 - RYURO (Forge brawler)
+##        charcoal sleeveless vest with ember-orange trim and brass clasps,
+##        teal obi with a hanging tail, swept-back copper hair tied in a
+##        topknot, short beard, leather bracers, brass-plated hand wraps and
+##        leather boots.
 ##   P2 - KAZE (Ninja)
 ##        spiky white hair, purple face scarf with a long flowing tail, dark
 ##        indigo shinobi suit, purple forearm wraps and dark tabi boots.
@@ -86,7 +88,7 @@ static func _make_style(player_index: int, primary: Color) -> Dictionary:
 	var is_kaze: bool = player_index == 1
 	var style: Dictionary = {
 		"player": player_index,
-		"character": "kaze" if is_kaze else "ryu",
+		"character": "kaze" if is_kaze else "ryuro",
 		"primary": primary,
 		"outline": Color(0.04, 0.03, 0.07),
 		"eye_white": Color(1.00, 0.99, 0.94),
@@ -95,25 +97,30 @@ static func _make_style(player_index: int, primary: Color) -> Dictionary:
 		"metal_dark": Color(0.30, 0.30, 0.40),
 	}
 	if not is_kaze:
-		# --- RYU: off-white gi, black belt, crimson accents ---
-		style["primary"] = Color(0.95, 0.94, 0.88)
-		style["primary_dark"] = Color(0.76, 0.74, 0.67)
-		style["primary_light"] = Color(1.00, 1.00, 0.97)
-		style["pants"] = Color(0.93, 0.91, 0.85)
-		style["pants_dark"] = Color(0.72, 0.70, 0.64)
-		style["belt"] = Color(0.13, 0.12, 0.16)
-		style["accent"] = Color(0.85, 0.14, 0.17)
-		style["accent_dark"] = Color(0.55, 0.06, 0.09)
-		style["skin"] = Color(0.95, 0.72, 0.53)
-		style["skin_shadow"] = Color(0.78, 0.52, 0.36)
-		style["skin_light"] = Color(1.00, 0.86, 0.70)
-		style["hair"] = Color(0.11, 0.10, 0.13)
-		style["hair_light"] = Color(0.27, 0.25, 0.31)
-		style["glove"] = Color(0.82, 0.13, 0.16)
-		style["glove_light"] = Color(0.97, 0.31, 0.30)
-		style["wrap"] = Color(0.96, 0.95, 0.89)
-		style["boot"] = Color(0.76, 0.12, 0.15)
-		style["eye"] = Color(0.07, 0.06, 0.09)
+		# --- RYURO: forge brawler. Charcoal sleeveless vest with ember trim,
+		# teal obi, copper hair in a topknot, leather bracers, brass-plated
+		# hand wraps and leather boots. ---
+		style["primary"] = Color(0.24, 0.23, 0.26)
+		style["primary_dark"] = Color(0.14, 0.13, 0.16)
+		style["primary_light"] = Color(0.36, 0.35, 0.39)
+		style["pants"] = Color(0.33, 0.27, 0.23)
+		style["pants_dark"] = Color(0.21, 0.17, 0.14)
+		style["belt"] = Color(0.09, 0.47, 0.47)
+		style["accent"] = Color(0.96, 0.52, 0.13)
+		style["accent_dark"] = Color(0.70, 0.30, 0.06)
+		style["skin"] = Color(0.86, 0.60, 0.42)
+		style["skin_shadow"] = Color(0.66, 0.42, 0.28)
+		style["skin_light"] = Color(0.96, 0.74, 0.56)
+		style["hair"] = Color(0.45, 0.18, 0.09)
+		style["hair_light"] = Color(0.66, 0.32, 0.14)
+		style["glove"] = Color(0.84, 0.76, 0.60)
+		style["glove_light"] = Color(0.95, 0.89, 0.75)
+		style["wrap"] = Color(0.46, 0.29, 0.16)
+		style["boot"] = Color(0.38, 0.23, 0.13)
+		style["eye"] = Color(0.30, 0.14, 0.05)
+		style["brass"] = Color(0.88, 0.69, 0.27)
+		style["brass_dark"] = Color(0.56, 0.40, 0.14)
+		style["beard"] = Color(0.36, 0.15, 0.08)
 	else:
 		# --- KAZE: white hair, violet scarf, indigo shinobi suit ---
 		style["primary"] = Color(0.17, 0.16, 0.28)
@@ -167,6 +174,13 @@ static func _make_head(style: Dictionary) -> ImageTexture:
 	_rect(img, 25, 18, 2, 1, style["skin_shadow"])
 	_line(img, 18, 21, 23, 21, style["mouth"], 1)
 	_rect(img, 22, 21, 2, 1, style["mouth"])
+	if style.has("beard"):
+		# Ryuro: short beard along the jaw and chin, sideburn to the ear.
+		_rect(img, 9, 22, 12, 3, style["beard"])
+		_rect(img, 17, 23, 8, 2, style["beard"])
+		_rect(img, 21, 19, 3, 4, style["beard"])
+		_rect(img, 10, 22, 10, 1, style["hair_light"])
+		_line(img, 18, 21, 23, 21, style["mouth"], 1)
 	return _tex(img)
 
 static func _make_hair(style: Dictionary) -> ImageTexture:
@@ -193,23 +207,25 @@ static func _make_hair(style: Dictionary) -> ImageTexture:
 		_rect(img, 7, 18, 23, 1, style["hair_light"])
 		return _tex(img)
 
-	# Ryu: compact black spiky cap under the red headband.
+	# Ryuro: smooth copper hair combed straight back over a rounded skull,
+	# hanging lower at the nape (left = back of the head when facing +X).
 	var img2: Image = _img(34, 18)
 	var points := PackedVector2Array([
-		Vector2(1, 17), Vector2(3, 7), Vector2(7, 10), Vector2(9, 1),
-		Vector2(14, 8), Vector2(17, 2), Vector2(20, 9), Vector2(25, 3),
-		Vector2(26, 10), Vector2(32, 6), Vector2(33, 17),
+		Vector2(0, 18), Vector2(1, 9), Vector2(6, 3), Vector2(14, 0),
+		Vector2(24, 1), Vector2(31, 5), Vector2(34, 12), Vector2(33, 15),
+		Vector2(26, 13), Vector2(10, 14), Vector2(6, 18),
 	])
 	_poly(img2, points, style["outline"])
 	var inner2 := PackedVector2Array([
-		Vector2(4, 16), Vector2(6, 9), Vector2(9, 12), Vector2(11, 4),
-		Vector2(15, 11), Vector2(18, 5), Vector2(21, 12), Vector2(26, 7),
-		Vector2(27, 13), Vector2(30, 10), Vector2(30, 16),
+		Vector2(2, 16), Vector2(3, 9), Vector2(7, 5), Vector2(14, 2),
+		Vector2(23, 3), Vector2(29, 6), Vector2(32, 12), Vector2(26, 11),
+		Vector2(10, 12), Vector2(5, 16),
 	])
 	_poly(img2, inner2, style["hair"])
-	_line(img2, 8, 13, 11, 6, style["hair_light"], 1)
-	_line(img2, 18, 12, 21, 7, style["hair_light"], 1)
-	_rect(img2, 5, 14, 25, 3, style["hair"])
+	# Combed-back strands.
+	_line(img2, 28, 6, 8, 6, style["hair_light"], 1)
+	_line(img2, 30, 9, 6, 10, style["hair_light"], 1)
+	_line(img2, 22, 4, 12, 4, style["hair_light"], 1)
 	return _tex(img2)
 
 static func _make_accessory(style: Dictionary) -> ImageTexture:
@@ -231,21 +247,20 @@ static func _make_accessory(style: Dictionary) -> ImageTexture:
 		_line(img, 13, 14, 20, 14, style["accent_dark"], 1)
 		return _tex(img)
 
-	# Ryu: crimson headband with two trailing ribbons.
+	# Ryuro: copper topknot on the crown, held by a brass ring with a short
+	# ember cord. Drawn in a 34x12 canvas so the rig keeps its placement.
 	var img2: Image = _img(34, 12)
-	_rect(img2, 0, 2, 34, 5, style["outline"])
-	_rect(img2, 1, 3, 32, 3, style["accent"])
-	_rect(img2, 2, 3, 29, 1, style["accent"].lightened(0.20))
-	_poly(img2, PackedVector2Array([
-		Vector2(2, 7), Vector2(10, 7), Vector2(7, 12), Vector2(0, 11),
-	]), style["outline"])
-	_poly(img2, PackedVector2Array([
-		Vector2(3, 7), Vector2(8, 7), Vector2(6, 10), Vector2(1, 10),
-	]), style["accent_dark"])
-	_poly(img2, PackedVector2Array([
-		Vector2(10, 7), Vector2(16, 7), Vector2(14, 11), Vector2(8, 10),
-	]), style["accent_dark"])
-	_line(img2, 1, 9, 6, 10, style["accent"], 1)
+	# Bun.
+	_ellipse(img2, 13.0, 5.0, 6.2, 5.0, style["outline"])
+	_ellipse(img2, 13.0, 5.0, 5.0, 3.8, style["hair"])
+	_line(img2, 10, 3, 16, 3, style["hair_light"], 1)
+	# Brass ring at the base of the bun.
+	_rect(img2, 9, 8, 9, 4, style["outline"])
+	_rect(img2, 10, 9, 7, 2, style["brass"])
+	_rect(img2, 10, 9, 7, 1, style["brass"].lightened(0.25))
+	# Ember cord trailing back.
+	_line(img2, 9, 10, 3, 11, style["accent_dark"], 1)
+	_line(img2, 9, 9, 4, 10, style["accent"], 1)
 	return _tex(img2)
 
 static func _make_scarf_tail(style: Dictionary) -> ImageTexture:
@@ -295,21 +310,23 @@ static func _make_torso(style: Dictionary) -> ImageTexture:
 	_rect(img, w - 11, 10, 2, 24, style["primary_light"])
 
 	if not is_kaze:
-		# Ryu: open gi collar over the chest, black belt at the waist.
-		_poly(img, PackedVector2Array([
-			Vector2(17, 2), Vector2(27, 2), Vector2(25, 16), Vector2(19, 16),
-		]), style["skin"])
-		_poly(img, PackedVector2Array([
-			Vector2(18, 2), Vector2(22, 2), Vector2(21, 13), Vector2(19, 13),
-		]), style["skin_shadow"])
-		_poly(img, PackedVector2Array([
-			Vector2(16, 2), Vector2(22, 2), Vector2(27, 17), Vector2(22, 18),
-		]), style["primary_dark"])
-		_poly(img, PackedVector2Array([
-			Vector2(25, 2), Vector2(30, 2), Vector2(26, 17), Vector2(22, 16),
-		]), style["primary_light"])
-		_rect(img, 4, 38, w - 8, 6, style["belt"])
-		_rect(img, 5, 38, w - 10, 2, style["belt"].lightened(0.14))
+		# Ryuro: sleeveless charcoal vest, straight opening down the chest
+		# edged in ember orange, two brass clasps, teal obi at the waist.
+		_rect(img, 19, 2, 6, 34, style["skin"])
+		_rect(img, 20, 4, 2, 30, style["skin_shadow"])
+		_rect(img, 17, 2, 2, 34, style["accent"])
+		_rect(img, 25, 2, 2, 34, style["accent"])
+		_rect(img, 17, 2, 1, 34, style["accent_dark"])
+		_rect(img, 26, 2, 1, 34, style["accent_dark"])
+		for clasp_y: int in [12, 24]:
+			_rect(img, 16, clasp_y, 12, 3, style["outline"])
+			_rect(img, 17, clasp_y + 1, 10, 1, style["brass"])
+		# Ember trim on the armholes.
+		_line(img, 6, 6, 3, 18, style["accent"], 1)
+		_line(img, 38, 6, 41, 18, style["accent"], 1)
+		_rect(img, 4, 36, w - 8, 8, style["belt"])
+		_rect(img, 5, 37, w - 10, 2, style["belt"].lightened(0.20))
+		_rect(img, 4, 42, w - 8, 1, style["belt"].darkened(0.35))
 	else:
 		# Kaze: high-collared dark suit with a violet crossing strap.
 		_poly(img, PackedVector2Array([
@@ -350,7 +367,10 @@ static func _make_pelvis(style: Dictionary) -> ImageTexture:
 		_rect(img, 9, 12, 4, 8, style["accent_dark"])
 		_rect(img, 23, 12, 4, 8, style["accent_dark"])
 	else:
-		_rect(img, 27, 12, 3, 8, style["accent"])
+		# Ryuro: brass obi knot plate and ember stitching on the trousers.
+		_rect(img, 15, 8, 6, 4, style["brass_dark"])
+		_rect(img, 16, 9, 4, 2, style["brass"])
+		_rect(img, 27, 12, 2, 8, style["accent_dark"])
 	return _tex(img)
 
 # -----------------------------------------------------------------------------
@@ -360,6 +380,16 @@ static func _make_upper_arm(style: Dictionary) -> ImageTexture:
 	var is_kaze: bool = int(style["player"]) == 1
 	var img: Image = _img(15, 26)
 	_rect(img, 1, 0, 13, 26, style["outline"])
+	if not is_kaze:
+		# Ryuro: bare, muscular arm (sleeveless vest) with two ember
+		# tattoo bands and the top of the leather bracer at the elbow.
+		_rect(img, 2, 0, 11, 26, style["skin"])
+		_rect(img, 3, 1, 3, 22, style["skin_light"])
+		_rect(img, 10, 1, 2, 22, style["skin_shadow"])
+		_rect(img, 2, 6, 11, 2, style["accent_dark"])
+		_rect(img, 2, 9, 11, 1, style["accent"])
+		_rect(img, 2, 23, 11, 3, style["wrap"])
+		return _tex(img)
 	# Short sleeve over the shoulder.
 	_rect(img, 2, 0, 11, 10 if is_kaze else 12, style["primary"])
 	_rect(img, 2, 0, 2, 10 if is_kaze else 12, style["primary_light"])
@@ -389,10 +419,14 @@ static func _make_forearm(style: Dictionary) -> ImageTexture:
 			_rect(img, 3, y, 8, 1, style["wrap"].lightened(0.24))
 			_line(img, 3, y + 3, 10, y + 3, style["accent_dark"], 1)
 	else:
-		# Ryu's white wrist wrap below the red glove.
-		_rect(img, 2, 18, 10, 5, style["wrap"])
-		_rect(img, 3, 19, 8, 1, style["primary_light"])
-		_line(img, 4, 21, 10, 21, style["wrap"].darkened(0.22), 1)
+		# Ryuro: long leather bracer with brass studs.
+		_rect(img, 2, 5, 10, 19, style["wrap"])
+		_rect(img, 3, 6, 2, 17, style["wrap"].lightened(0.18))
+		_rect(img, 2, 5, 10, 1, style["wrap"].darkened(0.30))
+		_rect(img, 2, 23, 10, 1, style["wrap"].darkened(0.30))
+		for stud_y: int in [9, 14, 19]:
+			_rect(img, 7, stud_y, 2, 2, style["brass"])
+			_rect(img, 8, stud_y + 1, 1, 1, style["brass_dark"])
 	return _tex(img)
 
 static func _make_fist(style: Dictionary) -> ImageTexture:
@@ -406,6 +440,13 @@ static func _make_fist(style: Dictionary) -> ImageTexture:
 	_rect(img, 12, 10, 2, 1, style["glove_light"])
 	_rect(img, 1, 10, 5, 5, style["accent_dark"])
 	_rect(img, 1, 11, 4, 1, style["accent"])
+	if style.has("brass"):
+		# Ryuro: cloth hand wraps with a brass plate across the knuckles.
+		_rect(img, 1, 10, 5, 5, style["wrap"])
+		_line(img, 3, 4, 10, 13, style["glove"].darkened(0.25), 1)
+		_rect(img, 11, 3, 3, 10, style["outline"])
+		_rect(img, 12, 4, 2, 8, style["brass"])
+		_rect(img, 12, 4, 1, 8, style["brass"].lightened(0.25))
 	return _tex(img)
 
 static func _make_thigh(style: Dictionary) -> ImageTexture:
@@ -434,10 +475,13 @@ static func _make_shin(style: Dictionary) -> ImageTexture:
 		_rect(img, 2, 15, 14, 8, style["boot"])
 		_rect(img, 3, 16, 3, 6, style["primary_light"])
 	else:
-		# White leg wraps above the red tabi.
-		_rect(img, 2, 15, 14, 8, style["wrap"])
-		_rect(img, 3, 16, 12, 1, style["primary_light"])
-		_rect(img, 3, 19, 12, 1, style["wrap"].darkened(0.20))
+		# Ryuro: tall leather boot shaft with crossed straps.
+		_rect(img, 2, 11, 14, 13, style["boot"])
+		_rect(img, 3, 12, 3, 11, style["boot"].lightened(0.18))
+		_rect(img, 2, 11, 14, 1, style["boot"].darkened(0.35))
+		_line(img, 3, 14, 14, 20, style["wrap"].darkened(0.30), 1)
+		_line(img, 14, 14, 3, 20, style["wrap"].darkened(0.30), 1)
+		_rect(img, 8, 16, 2, 2, style["brass"])
 	return _tex(img)
 
 static func _make_foot(style: Dictionary) -> ImageTexture:
@@ -452,13 +496,18 @@ static func _make_foot(style: Dictionary) -> ImageTexture:
 		Vector2(24, 8), Vector2(3, 8), Vector2(2, 6),
 	]), style["boot"])
 	_rect(img, 2, 8, 22, 2, style["boot"].darkened(0.35))
-	# Split-toe seam for the tabi silhouette.
-	_line(img, 22, 4, 22, 8, style["outline"], 1)
-	_rect(img, 18, 4, 4, 2, style["boot"].lightened(0.22))
-	_line(img, 6, 2, 8, 7, style["boot"].lightened(0.18), 1)
-	_line(img, 11, 2, 13, 7, style["boot"].lightened(0.18), 1)
 	if int(style["player"]) == 1:
+		# Split-toe seam for Kaze's tabi silhouette.
+		_line(img, 22, 4, 22, 8, style["outline"], 1)
+		_rect(img, 18, 4, 4, 2, style["boot"].lightened(0.22))
+		_line(img, 6, 2, 8, 7, style["boot"].lightened(0.18), 1)
+		_line(img, 11, 2, 13, 7, style["boot"].lightened(0.18), 1)
 		_rect(img, 4, 2, 10, 2, style["accent_dark"])
+	else:
+		# Ryuro: rounded leather boot with a thick sole and a toe highlight.
+		_rect(img, 16, 3, 5, 2, style["boot"].lightened(0.22))
+		_rect(img, 2, 8, 23, 2, style["outline"].lightened(0.10))
+		_rect(img, 5, 2, 2, 2, style["brass"])
 	return _tex(img)
 
 static func _make_shoulder_pad(style: Dictionary) -> ImageTexture:
@@ -492,7 +541,9 @@ static func _make_sash(style: Dictionary) -> ImageTexture:
 	]), style["belt"])
 	_line(img, 5, 3, 4, 21, style["belt"].lightened(0.20), 1)
 	if int(style["player"]) == 0:
-		_rect(img, 3, 22, 6, 4, style["accent"])
+		# Ryuro: teal obi tail with an ember-dyed tip.
+		_rect(img, 3, 20, 6, 6, style["accent"])
+		_rect(img, 3, 20, 6, 1, style["accent_dark"])
 	return _tex(img)
 
 # -----------------------------------------------------------------------------

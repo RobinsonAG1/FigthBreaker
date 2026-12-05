@@ -118,17 +118,16 @@ tools/                         Sondas de calibración y captura (no forman parte
 - **Efectos:** chispas de impacto (hit/block/heavy) en el punto de contacto, flash blanco del defensor, vibración de 1–2 px durante el hitstop, shake de cámara para fuertes/knockdown, estela del miembro en golpes pesados, polvo de paso/salto/aterrizaje/deslizamiento, sombra elíptica que se encoge con la altura del salto y squash-and-stretch al saltar y aterrizar.
 - **Intercambio por sprite sheet:** `FighterVisualConfig` (`scripts/fighter/visual/fighter_visual_config.gd`) selecciona `RIGGED` o `SPRITE_SHEET`, con textura, `hframes`/`vframes`, frame inicial por animación y longitud de loop. Cambiar de rig a hoja no toca ninguna línea de combate; el test `test_sprite_sheet_mode_swaps_the_visual_layer_only` lo demuestra.
 
-### Personajes Ryu / Kaze y assets derivados
+### Personajes Dyon / Kaze
 
-Los diseños de las láminas de referencia están implementados en ambas capas visuales:
-
-- **Ryu (P1):** gi blanco, cinturón negro, bandana roja con cintas, guantes rojos, pelo negro y botas tabi rojas.
-- **Kaze (P2):** pelo blanco erizado, bufanda púrpura con cola larga, traje ninja índigo, vendas violetas y botas tabi oscuras.
-- `scripts/fighter/visual/character_presets.gd` centraliza nombres, alias, paletas, colores de HUD y rutas de assets. `Arena` lo usa para colorear el HUD y los efectos; `fighter_rig_textures.gd` fija los costumes por personaje.
-- `stages/training_stage/stage.gd` dibuja el escenario de referencia: templo pagoda nocturno, luna grande, cerezos en flor, linternas y tarima de madera. Sigue siendo 100 % procedural y determinista.
-- `gfx/reference/` guarda las tres láminas originales. `tools/extract_reference_sprites.py` recorta sus fotogramas reales y `tools/build_reference_spritesheets.py` monta las hojas: **el arte en partida son los píxeles de tus imágenes**, no una recreación.
-- `gfx/characters/ryu/` y `gfx/characters/kaze/` contienen `reference_frames/`, `spritesheet.png` (30 animaciones, celda 160×160), `portrait.png`, `manifest.json` y `visual_config.tres`. `Arena` asigna este último automáticamente, así que `Fighter` usa los sprites por defecto; ver `gfx/README.md`.
-- `tools/generate_spritesheets.gd` sigue disponible para regenerar la alternativa articulada. Los 98 tests siguen pasando porque nada de esto toca la simulación.
+- **Dyon (P1), luchador callejero:** chaqueta blanca con capucha, camiseta y pantalón de chándal negros, faja roja, guantes sin dedos, aura de rayos azules y golpes de fuego. Acento de HUD: rojo. Usa la hoja de sprites de `gfx/characters/dyon/` (generada con `python tools/import_dyon_sheet.py` desde `gfx/reference/dyon_sheet_source.png`, que también crea el retrato del menú).
+- **Ryuro** (luchador de forja, chaleco carbón y naranja brasa) queda como diseño del rig articulado procedural: es lo que se ve si P1 no tiene `visual_config`.
+- **Kaze (P2):** pelo blanco erizado, bufanda púrpura con cola larga, traje ninja índigo, vendas violetas y botas tabi oscuras. Usa la hoja de sprites de `gfx/characters/kaze/`.
+- `scripts/fighter/visual/character_presets.gd` centraliza nombres, paletas, colores de HUD y rutas de assets. Un `visual_config_path` vacío hace que `Arena` use el rig articulado para ese personaje; `fighter_rig_textures.gd` fija los trajes por personaje.
+- `gfx/characters/ryuro/portrait.png` (ya no se usa en el menú) se genera desde el rig con `tools/capture_portrait.gd` (requiere renderizador, sin `--headless`).
+- `stages/training_stage/stage.gd` dibuja el escenario: templo pagoda nocturno, luna grande, cerezos en flor, linternas y tarima de madera. Es 100 % procedural y determinista.
+- **Hoja de Kaze:** `tools/import_kaze_sheet.py` recorta `gfx/reference/kaze_sheet_source.png` (fondo transparente), escala y alinea cada fotograma por los pies y genera `gfx/characters/kaze/spritesheet.png` y `visual_config.tres`. El campo `frame_map` del config indica el fotograma de la hoja para cada tick de cada animación. Para regenerarla: `python tools/import_kaze_sheet.py` (con `--preview` dibuja una lámina de control).
+- `gfx/reference/` guarda las láminas originales. `tools/extract_reference_sprites.py` y `tools/build_reference_spritesheets.py` generan las hojas de sprites. La carpeta `gfx/characters/ryu/` es del diseño anterior y ya no se usa en el juego.
 
 ### Determinismo
 

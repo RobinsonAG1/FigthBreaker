@@ -109,7 +109,8 @@ func setup(fighter: Fighter, index: int, color: Color) -> void:
 	hair.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var accessory: Sprite2D = _add_piece(
 		&"accessory", head_joint, textures[&"accessory"], accessory_size,
-		Vector2(float(-accessory_size.x) * 0.5, -32.0) if not is_p2 else Vector2(-20.0, -18.0),
+		# P1: Ryuro's topknot sits on the crown, above the hair line.
+		Vector2(float(-accessory_size.x) * 0.5 - 2.0, -42.0) if not is_p2 else Vector2(-20.0, -18.0),
 		4
 	)
 	accessory.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -187,7 +188,7 @@ func setup(fighter: Fighter, index: int, color: Color) -> void:
 		)
 
 	if not is_p2:
-		# Long red sash hanging from the belt.
+		# Ryuro's teal obi tail hanging from the belt.
 		var sash_size: Vector2i = sizes[&"sash"]
 		_add_piece(
 			&"sash", _pelvis, textures[&"sash"], sash_size,

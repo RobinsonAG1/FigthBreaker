@@ -649,7 +649,8 @@ func _apply_visuals() -> void:
 	_current_animation_frame = frame
 
 	if _should_use_sheet():
-		_apply_sheet_visual(animation_name, frame)
+		var sheet_tick: int = _resolve_animation_frame(clip, false) if clip.loop else frame
+		_apply_sheet_visual(animation_name, frame, sheet_tick, clip.loop)
 	else:
 		_apply_rig_visual(clip, frame)
 
@@ -693,10 +694,12 @@ func _resolve_animation_name() -> StringName:
 				return &"jump_land"
 			return &"idle"
 
-func _resolve_animation_frame(clip: AnimationClip) -> int:
+## wrap = false returns the unbounded tick of looping clips (sprite sheets
+## with their own per-tick timeline wrap it themselves).
+func _resolve_animation_frame(clip: AnimationClip, wrap: bool = true) -> int:
 	if clip == null or not clip.has_frames():
 		return 0
-	var count: int = clip.frame_count()
+	var count: int = clip.frame_count() if wrap else 1 << 30
 	match get_state_id():
 		FighterStateId.Id.ATTACK:
 			return clampi(attack_frame, 0, count - 1)
@@ -743,7 +746,7 @@ func _should_use_sheet() -> bool:
 		return false
 	return true
 
-func _apply_sheet_visual(animation_name: StringName, frame: int) -> void:
+func _apply_sheet_visual(animation_name: StringName, frame: int, sheet_tick: int = -1, loop: bool = false) -> void:
 	if sheet == null:
 		_apply_rig_visual(FighterAnimations.get_clip(animation_name), frame)
 		return
@@ -757,6 +760,14 @@ func _apply_sheet_visual(animation_name: StringName, frame: int) -> void:
 		rig.visible = false
 	sheet.visible = true
 	sheet.flip_h = facing < 0
+	var timeline: Variant = visual_config.frame_map.get(String(animation_name), null)
+	if timeline == null:
+		timeline = visual_config.frame_map.get(animation_name, null)
+	if timeline != null and timeline.size() > 0:
+		var tick: int = sheet_tick if sheet_tick >= 0 else frame
+		var index: int = posmod(tick, timeline.size()) if loop else clampi(tick, 0, timeline.size() - 1)
+		sheet.frame = clampi(int(timeline[index]), 0, sheet.hframes * sheet.vframes - 1)
+		return
 	var start: int = int(visual_config.animation_frames.get(String(animation_name), 0))
 	var length: int = int(visual_config.frame_lengths.get(String(animation_name), 0))
 	var local_frame: int = posmod(frame, length) if length > 0 else frame
