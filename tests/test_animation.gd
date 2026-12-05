@@ -287,3 +287,34 @@ func test_sprite_sheet_mode_swaps_the_visual_layer_only() -> void:
 	fighter.refresh_visuals()
 	assert_true(fighter.rig.visible, "rig mode restores the cutout rig")
 	assert_false(fighter.sheet.visible)
+
+func test_sprite_sheet_frame_map_drives_frames_per_tick() -> void:
+	var fighter: Fighter = spawn_fighter(0, 0)
+	var image: Image = Image.create(160, 8, false, Image.FORMAT_RGBA8)
+	var config: FighterVisualConfig = FighterVisualConfig.new()
+	config.mode = FighterVisualConfig.Mode.SPRITE_SHEET
+	config.sprite_sheet = ImageTexture.create_from_image(image)
+	config.hframes = 20
+	config.vframes = 1
+	# The idle rig clip has 10 frames; this timeline is longer and must not be cut.
+	var idle_timeline := PackedInt32Array()
+	for i: int in range(18):
+		idle_timeline.append(i)
+	config.frame_map = {
+		"idle": idle_timeline,
+		"light_punch": PackedInt32Array([2, 3, 4]),
+	}
+	fighter.visual_config = config
+
+	fighter.tick_index = 13 - fighter.player_index * 2
+	fighter.refresh_visuals()
+	assert_eq(fighter.get_animation_name(), &"idle")
+	assert_eq(fighter.sheet.frame, 13, "looping timelines use the unwrapped tick")
+	fighter.tick_index = 20 - fighter.player_index * 2
+	fighter.refresh_visuals()
+	assert_eq(fighter.sheet.frame, 2, "looping timelines wrap at their own length")
+
+	var move: MoveData = MoveDatabase.get_by_id(MoveDatabase.KEY_STAND_LIGHT)
+	_force_active_attack(fighter, move)
+	fighter.refresh_visuals()
+	assert_eq(fighter.sheet.frame, 4, "one-shot timelines hold their last frame")

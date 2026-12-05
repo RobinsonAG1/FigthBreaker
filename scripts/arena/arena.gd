@@ -81,15 +81,14 @@ func _spawn_fighters() -> void:
 	p1 = FIGHTER_SCENE.instantiate() as Fighter
 	p1.player_index = 0
 	p1.player_color = CharacterPresets.accent_for_player(0)
-	# Los spritesheets contienen el arte original de las láminas de referencia.
-	p1.visual_config = load(CharacterPresets.get_for_player(0).visual_config_path) as FighterVisualConfig
+	p1.visual_config = _load_visual_config(0)
 	fighters_root.add_child(p1)
 	p1.initialize_fighter(0, GameConstants.SPAWN_P1, GameConstants.STAGE_LEFT, GameConstants.STAGE_RIGHT)
 
 	p2 = FIGHTER_SCENE.instantiate() as Fighter
 	p2.player_index = 1
 	p2.player_color = CharacterPresets.accent_for_player(1)
-	p2.visual_config = load(CharacterPresets.get_for_player(1).visual_config_path) as FighterVisualConfig
+	p2.visual_config = _load_visual_config(1)
 	fighters_root.add_child(p2)
 	p2.initialize_fighter(1, GameConstants.SPAWN_P2, GameConstants.STAGE_LEFT, GameConstants.STAGE_RIGHT)
 
@@ -97,6 +96,14 @@ func _spawn_fighters() -> void:
 	p2.opponent = p1
 	p1.dust_requested.connect(_on_dust_requested)
 	p2.dust_requested.connect(_on_dust_requested)
+
+## Sprite sheet config for a player, or null to use the procedural cutout rig
+## (characters without a sheet leave visual_config_path empty).
+func _load_visual_config(player_index: int) -> FighterVisualConfig:
+	var path: String = CharacterPresets.get_for_player(player_index).visual_config_path
+	if path.is_empty():
+		return null
+	return load(path) as FighterVisualConfig
 
 func _start_match() -> void:
 	wins_p1 = 0
@@ -446,6 +453,7 @@ func _apply_hit(hit: Dictionary) -> int:
 	var contact_px: Vector2 = GameConstants.to_pixels(contact.position + contact.size / 2)
 
 	attacker.has_hit = true
+	attacker.hit_blocked = blocked
 	if blocked:
 		defender.take_block(move, direction)
 		attacker.add_meter(move.meter_gain_block)

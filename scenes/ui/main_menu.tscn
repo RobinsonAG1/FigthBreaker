@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://gfx/characters/ryu/portrait.png" id="2_ryu_portrait"]
-[ext_resource type="Texture2D" path="res://gfx/characters/kaze/portrait.png" id="3_kaze_portrait"]
+[ext_resource type="Script" path="res://scripts/ui/title_logo.gd" id="2_title"]
+[ext_resource type="Script" path="res://scripts/ui/menu_fighter.gd" id="3_fighter"]
+[ext_resource type="Script" path="res://scripts/ui/arcade_button.gd" id="4_button"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -13,16 +14,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Background" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 0)
-
 [node name="Roster" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -32,116 +23,99 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="RyuPortrait" type="TextureRect" parent="Roster"]
+[node name="Dyon" type="Control" parent="Roster"]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 36.0
-offset_top = -105.0
-offset_right = 296.0
-offset_bottom = 155.0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -500.0
+offset_right = 370.0
+offset_bottom = -110.0
 mouse_filter = 2
-texture = ExtResource("2_ryu_portrait")
-stretch_mode = 5
+script = ExtResource("3_fighter")
+visual_config_path = "res://gfx/characters/dyon/visual_config.tres"
+display_name = "DYON"
+name_color = Color(0.95, 0.24, 0.26, 1)
+sprite_scale = 2.1
 
-[node name="RyuName" type="Label" parent="Roster"]
+[node name="Kaze" type="Control" parent="Roster"]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 36.0
-offset_top = 166.0
-offset_right = 296.0
-offset_bottom = 194.0
-mouse_filter = 2
-text = "RYU"
-horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.89, 0.18, 0.22, 1)
-theme_override_font_sizes/font_size = 22
-
-[node name="KazePortrait" type="TextureRect" parent="Roster"]
-layout_mode = 1
-anchors_preset = 6
+anchors_preset = 3
 anchor_left = 1.0
-anchor_right = 1.0
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -296.0
-offset_top = -105.0
-offset_right = -36.0
-offset_bottom = 155.0
-mouse_filter = 2
-texture = ExtResource("3_kaze_portrait")
-stretch_mode = 5
-
-[node name="KazeName" type="Label" parent="Roster"]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -296.0
-offset_top = 166.0
-offset_right = -36.0
-offset_bottom = 194.0
-mouse_filter = 2
-text = "KAZE"
-horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.58, 0.34, 0.88, 1)
-theme_override_font_sizes/font_size = 22
-
-[node name="Center" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -370.0
+offset_top = -500.0
+offset_right = -30.0
+offset_bottom = -110.0
+mouse_filter = 2
+script = ExtResource("3_fighter")
+visual_config_path = "res://gfx/characters/kaze/visual_config.tres"
+display_name = "KAZE"
+name_color = Color(0.68, 0.45, 1, 1)
+face_left = true
+sprite_scale = 2.0
+tick_offset = 17
+
+[node name="TitleLogo" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 50.0
+offset_bottom = 250.0
 grow_horizontal = 2
-grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_title")
+font_size = 132
 
-[node name="VBox" type="VBoxContainer" parent="Center"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Title" type="Label" parent="Center/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
-theme_override_colors/font_shadow_color = Color(0.8, 0.2, 0.1, 1)
-theme_override_constants/shadow_offset_x = 4
-theme_override_constants/shadow_offset_y = 4
-theme_override_font_sizes/font_size = 64
-text = "FIGHTBREAKER"
-horizontal_alignment = 1
-
-[node name="Subtitle" type="Label" parent="Center/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.45, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 18
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 262.0
+offset_bottom = 292.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.40, 0.92, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.05, 0.15, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
 text = "- 90s ARCADE EDITION -"
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="Center/VBox"]
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 336.0
+offset_right = 250.0
+offset_bottom = 560.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
 
-[node name="VersusButton" type="Button" parent="Center/VBox"]
+[node name="VersusButton" type="Button" parent="Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 52)
+custom_minimum_size = Vector2(500, 56)
 layout_mode = 2
 text = "Versus Local"
+script = ExtResource("4_button")
 
-[node name="ControlsButton" type="Button" parent="Center/VBox"]
+[node name="ControlsButton" type="Button" parent="Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 52)
+custom_minimum_size = Vector2(500, 56)
 layout_mode = 2
 text = "Controles"
+script = ExtResource("4_button")
 
-[node name="QuitButton" type="Button" parent="Center/VBox"]
+[node name="QuitButton" type="Button" parent="Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 52)
+custom_minimum_size = Vector2(500, 56)
 layout_mode = 2
 text = "Salir"
+script = ExtResource("4_button")
 
 [node name="ControlsPanel" type="PanelContainer" parent="."]
 unique_name_in_owner = true
@@ -152,10 +126,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -320.0
-offset_top = -220.0
-offset_right = 320.0
-offset_bottom = 220.0
+offset_left = -380.0
+offset_top = -250.0
+offset_right = 380.0
+offset_bottom = 250.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -172,13 +146,14 @@ theme_override_constants/separation = 12
 
 [node name="ControlsLabel" type="RichTextLabel" parent="ControlsPanel/Margin/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 340)
+custom_minimum_size = Vector2(0, 380)
 layout_mode = 2
 bbcode_enabled = true
-fit_content = true
 text = ""
 
 [node name="CloseControlsButton" type="Button" parent="ControlsPanel/Margin/VBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Cerrar"
+script = ExtResource("4_button")

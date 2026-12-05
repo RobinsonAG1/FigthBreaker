@@ -18,4 +18,9 @@ enum Mode {
 @export var animation_frames: Dictionary = {}
 ## animation name -> how many sheet frames to loop (0 = one-to-one).
 @export var frame_lengths: Dictionary = {}
+## Optional, takes priority over animation_frames/frame_lengths:
+## animation name -> PackedInt32Array with one sheet frame index per tick.
+## Looping clips are indexed by an unbounded tick (wrapped by the array size),
+## so a loop can last longer than the rig clip; the others are clamped.
+@export var frame_map: Dictionary = {}
 @export var sheet_offset: Vector2 = Vector2(0, -60)
